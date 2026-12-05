@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A0D0C">
+    <meta name="description" content="Una exploración visual de los avistamientos OVNI y sus patrones.">
+    <title>¿Dónde vacacionan los aliens?</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0A0D0C;
+            --surface: #141B18;
+            --surface-raised: #19221e;
+            --green: #22C55E;
+            --amber: #FACC15;
+            --text: #E5E7EB;
+            --muted: #9CA3AF;
+            --line: rgba(229, 231, 235, 0.12);
+            --content-width: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(34, 197, 94, 0.12), transparent 35rem),
+                radial-gradient(ellipse at 95% 35%, rgba(250, 204, 21, 0.07), transparent 32rem),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 4px;
+        }
+
+        .page-width {
+            margin: 0 auto;
+            max-width: var(--content-width);
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .site-nav {
+            backdrop-filter: blur(18px);
+            background: rgba(10, 13, 12, 0.84);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav-inner {
+            align-items: center;
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+            min-height: 68px;
+        }
+
+        .brand {
+            align-items: center;
+            color: var(--text);
+            display: inline-flex;
+            flex: 0 0 auto;
+            font-size: 0.78rem;
+            font-weight: 800;
+            gap: 10px;
+            letter-spacing: 0.14em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            align-items: center;
+            border: 1px solid rgba(34, 197, 94, 0.55);
+            border-radius: 50%;
+            color: var(--green);
+            display: inline-flex;
+            height: 30px;
+            justify-content: center;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+            width: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            border: 1px solid transparent;
+            border-radius: 999px;
+            color: var(--muted);
+            flex: 0 0 auto;
+            font-size: 0.8rem;
+            padding: 7px 12px;
+            text-decoration: none;
+            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(34, 197, 94, 0.08);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: var(--green);
+        }
+
+        main {
+            padding-bottom: 72px;
+        }
+
+        .hero {
+            align-items: center;
+            background:
+                linear-gradient(115deg, rgba(20, 27, 24, 0.98), rgba(20, 27, 24, 0.78)),
+                var(--surface);
+            border: 1px solid rgba(34, 197, 94, 0.24);
+            border-radius: 28px;
+            display: grid;
+            gap: 36px;
+            grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+            margin: 42px auto 80px;
+            min-height: 380px;
+            overflow: hidden;
+            padding: clamp(32px, 7vw, 76px);
+            position: relative;
+        }
+
+        .hero::after {
+            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.5), transparent);
+            bottom: 0;
+            content: "";
+            height: 1px;
+            left: 10%;
+            position: absolute;
+            right: 10%;
+        }
+
+        .eyebrow,
+        .section-kicker,
+        .chart-index {
+            color: var(--amber);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow {
+            align-items: center;
+            display: inline-flex;
+            gap: 10px;
+            margin: 0 0 18px;
+        }
+
+        .signal-dot {
+            animation: pulse 2s infinite;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.85);
+            height: 8px;
+            width: 8px;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.08), 0 0 18px rgba(34, 197, 94, 0.95);
+            }
+        }
+
+        h1 {
+            color: var(--text);
+            font-size: clamp(3rem, 7.5vw, 6rem);
+            font-style: italic;
+            letter-spacing: -0.075em;
+            line-height: 0.98;
+            margin: 0;
+            max-width: 820px;
+        }
+
+        h1 span {
+            color: var(--green);
+            display: block;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.28);
+        }
+
+        .hero-copy {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin: 24px 0 0;
+            max-width: 620px;
+        }
+
+        .hero-link {
+            align-items: center;
+            background: var(--green);
+            border-radius: 999px;
+            color: #07110a;
+            display: inline-flex;
+            font-size: 0.88rem;
+            font-weight: 800;
+            gap: 10px;
+            margin-top: 28px;
+            padding: 12px 18px;
+            text-decoration: none;
+            transition: box-shadow 160ms ease, transform 160ms ease;
+        }
+
+        .hero-link:hover {
+            box-shadow: 0 0 26px rgba(34, 197, 94, 0.32);
+            transform: translateY(-2px);
+        }
+
+        .intro-note {
+            background: rgba(20, 27, 24, 0.72);
+            border: 1px solid rgba(229, 231, 235, 0.1);
+            border-radius: 16px;
+            display: grid;
+            gap: 28px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: -42px;
+            padding: 22px 26px;
+        }
+
+        .intro-block + .intro-block {
+            border-left: 1px solid var(--line);
+            padding-left: 28px;
+        }
+
+        .intro-block h2 {
+            color: var(--text);
+            font-size: 0.98rem;
+            letter-spacing: 0.01em;
+            margin: 0 0 8px;
+        }
+
+        .intro-block p {
+            color: var(--muted);
+            font-size: 0.87rem;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .intro-block strong {
+            color: #cfd6d1;
+            font-weight: 700;
+        }
+
+        .radar {
+            aspect-ratio: 1;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 50%;
+            justify-self: center;
+            max-width: 270px;
+            position: relative;
+            width: 100%;
+        }
+
+        .radar::before,
+        .radar::after {
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 50%;
+            content: "";
+            inset: 17%;
+            position: absolute;
+        }
+
+        .radar::after {
+            inset: 34%;
+        }
+
+        .radar-crosshair {
+            background: linear-gradient(90deg, transparent 49.7%, rgba(34, 197, 94, 0.22) 50%, transparent 50.3%),
+                linear-gradient(transparent 49.7%, rgba(34, 197, 94, 0.22) 50%, transparent 50.3%);
+            border-radius: 50%;
+            inset: 0;
+            position: absolute;
+        }
+
+        .radar-sweep {
+            background: conic-gradient(from 220deg, transparent 0 68%, rgba(34, 197, 94, 0.22) 100%);
+            border-radius: 50%;
+            inset: 0;
+            position: absolute;
+        }
+
+        .radar-point {
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.9);
+            height: 9px;
+            left: 61%;
+            position: absolute;
+            top: 27%;
+            width: 9px;
+        }
+
+        .radar-caption {
+            bottom: -34px;
+            color: var(--muted);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            position: absolute;
+            text-align: center;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .story-section {
+            margin-top: 88px;
+            scroll-margin-top: 96px;
+        }
+
+        .section-heading {
+            align-items: end;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+            margin-bottom: 26px;
+            padding-bottom: 22px;
+        }
+
+        .section-title-wrap {
+            max-width: 760px;
+        }
+
+        .section-kicker {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            color: var(--green);
+            font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+            letter-spacing: -0.045em;
+            line-height: 1.1;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.18);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin: 12px 0 0;
+            max-width: 670px;
+        }
+
+        .section-count {
+            color: rgba(229, 231, 235, 0.35);
+            flex: 0 0 auto;
+            font-size: 0.8rem;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.12em;
+        }
+
+        .chart-grid {
+            display: grid;
+            gap: 22px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .chart-card {
+            background: linear-gradient(145deg, rgba(25, 34, 30, 0.96), rgba(20, 27, 24, 0.96));
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            min-width: 0;
+            overflow: hidden;
+            padding: clamp(20px, 3vw, 30px);
+            position: relative;
+        }
+
+        .chart-card::before {
+            background: linear-gradient(90deg, var(--green), transparent 72%);
+            content: "";
+            height: 2px;
+            left: 0;
+            opacity: 0.7;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .chart-card.featured {
+            margin-bottom: 22px;
+        }
+
+        .chart-heading {
+            align-items: start;
+            display: flex;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+
+        .chart-index {
+            align-items: center;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            border-radius: 8px;
+            color: var(--amber);
+            display: inline-flex;
+            flex: 0 0 auto;
+            justify-content: center;
+            min-height: 32px;
+            min-width: 42px;
+            padding: 0 8px;
+        }
+
+        .chart-card h3 {
+            color: var(--text);
+            font-size: clamp(1.18rem, 2vw, 1.45rem);
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+            margin: 2px 0 0;
+        }
+
+        .chart-description {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin: 10px 0 20px;
+        }
+
+        .chart-tabs {
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            gap: 8px;
+            margin: 20px 0 14px;
+            overflow-x: auto;
+        }
+
+        .chart-tabs button {
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: 0;
+            border-radius: 9px 9px 0 0;
+            color: var(--muted);
+            cursor: pointer;
+            flex: 0 0 auto;
+            font: inherit;
+            font-size: 0.86rem;
+            padding: 10px 14px;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .chart-tabs button[aria-selected="true"] {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.35);
+            color: var(--green);
+        }
+
+        .chart-panel {
+            min-width: 0;
+        }
+
+        .chart-panel .chart-frame {
+            margin: 0 auto;
+            max-width: 900px;
+            min-height: 280px;
+        }
+
+        .chart-frame {
+            background: rgba(10, 13, 12, 0.6);
+            border: 1px solid rgba(229, 231, 235, 0.08);
+            border-radius: 12px;
+            min-height: 300px;
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .chart-frame .flourish-embed {
+            margin: 0 auto;
+            max-width: none;
+            min-height: 300px;
+            width: 100%;
+        }
+
+        .chart-panel .chart-frame .flourish-embed {
+            min-height: 280px;
+        }
+
+        .chart-link {
+            color: var(--amber);
+            display: inline-block;
+            font-size: 0.78rem;
+            margin: 12px 4px 0;
+            text-decoration-color: rgba(250, 204, 21, 0.45);
+            text-underline-offset: 3px;
+        }
+
+        .chart-link:hover {
+            color: var(--green);
+        }
+
+        .page-footer {
+            align-items: center;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 0.78rem;
+            gap: 12px;
+            justify-content: space-between;
+            margin-top: 88px;
+            padding: 24px 0 8px;
+        }
+
+        .footer-signal {
+            color: var(--green);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .closing-note {
+            background: rgba(20, 27, 24, 0.52);
+            border: 1px solid rgba(229, 231, 235, 0.1);
+            border-radius: 16px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            margin: 72px auto 0;
+            max-width: 1000px;
+            padding: 26px clamp(20px, 4vw, 36px);
+        }
+
+        .closing-note h2 {
+            color: var(--green);
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            margin: 0 0 14px;
+            text-transform: uppercase;
+        }
+
+        .closing-lead {
+            color: var(--text);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .closing-findings {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+            margin: 20px 0;
+            padding: 0;
+        }
+
+        .closing-findings li {
+            border-left: 2px solid rgba(250, 204, 21, 0.55);
+            padding-left: 14px;
+        }
+
+        .closing-note strong {
+            color: #d9e3dc;
+        }
+
+        .rigor-note {
+            border-top: 1px solid var(--line);
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .rigor-note h3 {
+            color: var(--amber);
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            margin: 0 0 8px;
+        }
+
+        .rigor-note p {
+            margin: 0;
+        }
+
+        @media (max-width: 760px) {
+            .page-width {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .nav-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 4px;
+                padding-bottom: 10px;
+                padding-top: 10px;
+            }
+
+            .nav-links {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 24px;
+                min-height: auto;
+                padding: 32px 24px 56px;
+            }
+
+            .intro-note {
+                gap: 18px;
+                grid-template-columns: 1fr;
+                margin-top: -34px;
+                padding: 20px;
+            }
+
+            .intro-block + .intro-block {
+                border-left: 0;
+                border-top: 1px solid var(--line);
+                padding-left: 0;
+                padding-top: 18px;
+            }
+
+            .radar {
+                margin: 8px auto 20px;
+                max-width: 190px;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .section-count {
+                order: -1;
+            }
+
+            .story-section {
+                margin-top: 64px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <div class="page-width nav-inner">
+            <a class="brand" href="#inicio">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                Archivo OVNI
+            </a>
+            <div class="nav-links">
+                <a href="#escenario">El escenario</a>
+                <a href="#naturales">Factores naturales</a>
+                <a href="#humanos">Factores humanos</a>
+                <a href="#morfologia">Morfología</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-width" id="inicio">
+        <header class="hero">
+            <div>
+                <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Expediente visual · 08 señales</p>
+                <h1>¿Dónde vacacionan <span>los aliens?</span></h1>
+                <p class="hero-copy">Un viaje visual por los cielos de España y Portugal para descubrir qué hay detrás de los avistamientos de OVNIs.</p>
+                <a class="hero-link" href="#escenario">Explorar el expediente <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="radar" aria-hidden="true">
+                <div class="radar-crosshair"></div>
+                <div class="radar-sweep"></div>
+                <span class="radar-point"></span>
+                <span class="radar-caption">Señal detectada · 37°N</span>
+            </div>
+        </header>
+
+        <section class="intro-note" aria-label="Introducción y tratamiento de datos">
+            <div class="intro-block">
+                <h2>¿Qué verás aquí?</h2>
+                <p>Esta página es un proyecto de divulgación pensado para <strong>todos los públicos</strong>. No busca demostrar si existe vida extraterrestre, sino analizar desde un punto de vista <strong>sociológico</strong> qué factores geográficos, climáticos y humanos hacen que miremos al cielo y reportemos un avistamiento.</p>
+            </div>
+            <div class="intro-block">
+                <h2>Los datos y su tratamiento</h2>
+                <p>Partimos de los <strong>315 reportes ciudadanos</strong> en España y Portugal recopilados por el archivo internacional <strong>NUFORC</strong>. Como eran textos abiertos con formatos muy dispares, se limpiaron y estandarizaron con <strong>Python</strong> (unificando fechas, duraciones y formas) sin eliminar ningún registro, y se enriquecieron con datos de población, aeropuertos, meteorología y fases lunares hasta obtener una base de <strong>30 variables</strong> lista para explorar.</p>
+            </div>
+        </section>
+
+        <section class="story-section" id="escenario" aria-labelledby="heading-escenario">
+            <div class="section-heading">
+                <div class="section-title-wrap">
+                    <span class="section-kicker">01 / Coordenadas</span>
+                    <h2 id="heading-escenario">EL ESCENARIO</h2>
+                    <p>¿Existen realmente "zonas calientes" en España y Portugal donde se concentran los avistamientos, o todo depende de cuánta gente esté mirando al cielo? En este primer bloque ponemos los datos sobre el mapa para comprobar cómo cambia la fotografía territorial cuando pasamos de las cifras brutas a la proporción por habitante.</p>
+                </div>
+                <span class="section-count">01 — 02</span>
+            </div>
+
+            <article class="chart-card featured">
+                <div class="chart-heading">
+                    <span class="chart-index">01–02</span>
+                    <h3>La ilusión de los puntos calientes</h3>
+                </div>
+                <p class="chart-description">Usa las pestañas para alternar entre ambas vistas. En el primer mapa (<strong>valores absolutos</strong>), las grandes ciudades y áreas metropolitanas destacan con fuerza como los principales focos de reportes. Sin embargo, al cambiar a la segunda pestaña (<strong>avistamientos por cada 100.000 habitantes</strong>), el protagonismo de las grandes urbes se disuelve. Esto demuestra que no se registran más casos en las metrópolis por un fenómeno especial, sino simplemente porque hay más población observando el cielo.</p>
+                <div class="chart-tabs" role="tablist" aria-label="Seleccionar mapa de avistamientos">
+                    <button id="tab-avistamientos" type="button" role="tab" aria-selected="true" aria-controls="panel-avistamientos">Avistamientos</button>
+                    <button id="tab-tasa" type="button" role="tab" aria-selected="false" aria-controls="panel-tasa" tabindex="-1">Por 100.000 habitantes</button>
+                </div>
+                <div id="panel-avistamientos" class="chart-panel" role="tabpanel" aria-labelledby="tab-avistamientos">
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-map" data-src="visualisation/31149168"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31149168/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </div>
+                <div id="panel-tasa" class="chart-panel" role="tabpanel" aria-labelledby="tab-tasa" hidden>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-map" data-src="visualisation/31155847"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31155847/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="story-section" id="naturales" aria-labelledby="heading-naturales">
+            <div class="section-heading">
+                <div class="section-title-wrap">
+                    <span class="section-kicker">02 / Entorno</span>
+                    <h2 id="heading-naturales">LOS FACTORES NATURALES</h2>
+                    <p>Una vez descartado que el fenómeno dependa solo de dónde vivimos, toca mirar hacia arriba. ¿Influyen las condiciones del cielo en lo que vemos? En este bloque analizamos si el ciclo lunar y la nubosidad facilitan o frenan los avistamientos en la península y las islas.</p>
+                </div>
+                <span class="section-count">03 — 04</span>
+            </div>
+            <div class="chart-grid">
+                <article class="chart-card">
+                    <div class="chart-heading">
+                        <span class="chart-index">03</span>
+                        <h3>El ciclo de la Luna</h3>
+                    </div>
+                    <p class="chart-description">Este gráfico muestra cómo se reparten los avistamientos a lo largo de las distintas fases de la Luna. Aunque cabría esperar más reportes en noches muy oscuras o muy iluminadas, el resultado es claro, <strong>la distribución es prácticamente uniforme en todas las fases</strong>. La Luna no parece marcar ninguna diferencia en el número de avisos.</p>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-radar" data-src="visualisation/31155954"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31155954/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </article>
+                <article class="chart-card">
+                    <div class="chart-heading">
+                        <span class="chart-index">04</span>
+                        <h3>El cielo despejado</h3>
+                    </div>
+                    <p class="chart-description">Aquí clasificamos los reportes según el porcentaje de nubosidad del cielo en ese momento (de 0% a 100%), distinguiendo entre territorio peninsular e insular. Como es lógico, la gran mayoría de los avistamientos se concentran con <strong>cielos despejados (0-10% de nubes)</strong> y caen en picado en cuanto aparece la nubosidad. Sin embargo, llama la atención un <strong>curioso repunte en el tramo final (90-100%)</strong>, donde los reportes vuelven a crecer hasta alcanzar aproximadamente la mitad del volumen inicial.</p>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-chart" data-src="visualisation/31156047"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31156047/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="story-section" id="humanos" aria-labelledby="heading-humanos">
+            <div class="section-heading">
+                <div class="section-title-wrap">
+                    <span class="section-kicker">03 / Actividad</span>
+                    <h2 id="heading-humanos">LOS FACTORES HUMANOS</h2>
+                    <p>Si ni la geografía ni el clima lo explican todo, la respuesta podría estar en nuestra propia actividad. En este bloque analizamos cómo las infraestructuras aéreas y nuestros hábitos diarios de ocio influyen en lo que vemos (o creemos ver) en el cielo.</p>
+                </div>
+                <span class="section-count">05 — 06</span>
+            </div>
+            <div class="chart-grid">
+                <article class="chart-card">
+                    <div class="chart-heading">
+                        <span class="chart-index">05</span>
+                        <h3>¿Luces o aviones?</h3>
+                    </div>
+                    <p class="chart-description">Esta gráfica compara la tasa de avistamientos (por cada 100.000 habitantes) agrupando las provincias según tengan o no <strong>infraestructura aérea</strong> (de 1 a 5 aeropuertos o bases frente a ninguna). El contraste es evidente, mientras que las provincias sin instalaciones apenas superan una tasa de <strong>0.5</strong>, las que cuentan con infraestructura aérea superan en conjunto la tasa de <strong>3</strong>. Esto sugiere que buena parte de las luces reportadas podrían ser, en realidad, tráfico aéreo comercial o actividad de bases cercanas.</p>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-chart" data-src="visualisation/31156214"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31156214/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </article>
+                <article class="chart-card">
+                    <div class="chart-heading">
+                        <span class="chart-index">06</span>
+                        <h3>La fiebre del fin de semana</h3>
+                    </div>
+                    <p class="chart-description">Este mapa de calor cruza los días de la semana con la franja horaria de cada reporte. Como cabía esperar, la <strong>mañana</strong> es la franja más vacía y la <strong>noche</strong> concentra el grueso de los avisos. Aunque de lunes a viernes el volumen se mantiene bastante estable, se observan claros picos el <strong>sábado y el domingo</strong>, el tiempo libre y el ocio nocturno del fin de semana multiplican las ocasiones para mirar hacia arriba.</p>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-heatmap" data-src="visualisation/31156299"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31156299/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="story-section" id="morfologia" aria-labelledby="heading-morfologia">
+            <div class="section-heading">
+                <div class="section-title-wrap">
+                    <span class="section-kicker">04 / Evidencias</span>
+                    <h2 id="heading-morfologia">MORFOLOGÍA</h2>
+                    <p>Ya sabemos dónde, cuándo y bajo qué condiciones miramos al cielo, pero… ¿qué es exactamente lo que la gente dice ver? En este último bloque analizamos las formas descritas en los reportes y cuánto tiempo permanecen visibles en el cielo.</p>
+                </div>
+                <span class="section-count">07 — 08</span>
+            </div>
+            <div class="chart-grid">
+                <article class="chart-card">
+                    <div class="chart-heading">
+                        <span class="chart-index">07</span>
+                        <h3>Morfología del fenómeno y evidencia</h3>
+                    </div>
+                    <p class="chart-description">Este <em>treemap</em> muestra el peso de cada forma descrita en los reportes. Puedes usar los filtros para ver el total de avisos o separar únicamente los que incluyen o no fotografía. En cualquiera de las vistas el patrón se repite, <strong>Círculo y Luz dominan de forma abrumadora</strong> el catálogo, dejando a las formas más complejas (polígonos, cilindros o formas variables) en un plano muy secundario.</p>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-hierarchy" data-src="visualisation/31156343"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31156343/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </article>
+                <article class="chart-card">
+                    <div class="chart-heading">
+                        <span class="chart-index">08</span>
+                        <h3>Duración del avistamiento según la forma</h3>
+                    </div>
+                    <p class="chart-description">Aquí comparamos cuánto dura cada avistamiento según su forma (en escala logarítmica para facilitar la lectura). La gran mayoría de los eventos <strong>no superan los 1.000 segundos</strong> (unos 16 minutos), un rango temporal muy compatible con fenómenos cotidianos como el paso de satélites, meteoritos o aeronaves. Por categorías, <strong>Polígono, Cilindro y Luz</strong> presentan las duraciones más concentradas, siendo <strong>Luz</strong> la que reúne mayor volumen de casos, mientras que <strong>Círculo</strong> abarca un abanico temporal mucho más amplio y <strong>Variable</strong> muestra el comportamiento más irregular.</p>
+                    <div class="chart-frame">
+                        <div class="flourish-embed flourish-scatter" data-src="visualisation/31156474"></div>
+                    </div>
+                    <a class="chart-link" href="https://public.flourish.studio/visualisation/31156474/" target="_blank" rel="noopener noreferrer">Abrir gráfica en Flourish ↗</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="closing-note" aria-labelledby="closing-title">
+            <h2 id="closing-title">Conclusiones</h2>
+            <p class="closing-lead">Tras recorrer los datos de los <strong>315 reportes</strong> registrados en España y Portugal, la respuesta a la pregunta inicial es más terrenal de lo que parece: <strong>los avistamientos no señalan destinos extraterrestres, sino patrones de comportamiento humano y visibilidad</strong>.</p>
+            <ul class="closing-findings">
+                <li><strong>No hay "zonas calientes" mágicas:</strong> Lo que a simple vista parece una concentración misteriosa en las grandes ciudades desaparece al ajustar por población. Donde hay más gente mirando al cielo, hay más avisos.</li>
+                <li><strong>El cielo y nuestras rutinas mandan:</strong> La Luna no altera el número de reportes, y aunque los cielos despejados facilitan la observación, los picos reales ocurren <strong>de noche y durante el fin de semana</strong>, cuando tenemos más tiempo libre al aire libre.</li>
+                <li><strong>Tráfico aéreo y luces breves:</strong> Las provincias con aeropuertos o bases aéreas multiplican la tasa de avistamientos frente a las que no tienen infraestructura, y la mayoría de los casos describen simples <strong>luces o círculos</strong> de menos de 16 minutos de duración, un perfil muy compatible con aviones, satélites o meteoros.</li>
+            </ul>
+            <div class="rigor-note">
+                <h3>Una última nota de rigor</h3>
+                <p>Como proyecto de enfoque <strong>sociológico</strong>, estos gráficos no miden visitas extraterrestres, sino la <strong>frecuencia de reportes ciudadanos subjetivos</strong>. Al tratarse de una muestra reducida y voluntaria, los resultados invitan a mirar el cielo con curiosidad, pero también con espíritu crítico. Detrás de la mayoría de los misterios nocturnos suele haber un aeropuerto cercano, una noche de sábado despejada y alguien levantando la vista en el momento justo.</p>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span class="footer-signal">Fin de la transmisión</span>
+            <span>Nuno Cerviño Luridiana · Universitat Oberta de Catalunya</span>
+        </footer>
+    </main>
+
+    <script>
+        const tabList = document.querySelector('[role="tablist"]');
+        const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+
+        function selectTab(selectedTab) {
+            tabs.forEach((tab) => {
+                const isSelected = tab === selectedTab;
+                tab.setAttribute("aria-selected", String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+                document.getElementById(tab.getAttribute("aria-controls")).hidden = !isSelected;
+            });
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => selectTab(tab));
+        });
+
+        tabList.addEventListener("keydown", (event) => {
+            const currentIndex = tabs.indexOf(document.activeElement);
+            let nextIndex;
+            if (event.key === "ArrowRight") {
+                nextIndex = (currentIndex + 1) % tabs.length;
+            } else if (event.key === "ArrowLeft") {
+                nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+            } else if (event.key === "Home") {
+                nextIndex = 0;
+            } else if (event.key === "End") {
+                nextIndex = tabs.length - 1;
+            } else {
+                return;
+            }
+
+            event.preventDefault();
+            tabs[nextIndex].focus();
+            selectTab(tabs[nextIndex]);
+        });
+    </script>
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+</body>
+</html>
